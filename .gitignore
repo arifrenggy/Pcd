@@ -5,13 +5,6 @@ venv/
 .venv/
 .env
 
-# Dataset & model terlatih (ukuran besar, disimpan terpisah di Google Drive)
-dataset/
-dataset_split/
-raw_dataset/*
-!raw_dataset/.gitkeep
-model/*.joblib
-model/*.pkl
 
 # Runtime aplikasi
 instance/*
