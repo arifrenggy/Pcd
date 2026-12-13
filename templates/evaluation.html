@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% block body %}<h1 class="h3 mb-3">Evaluasi model</h1>
+{% if not m %}<div class="alert alert-warning">Belum ada hasil evaluasi. Jalankan <code>python train.py</code>.</div>{% else %}
+{% if m.data_source=='synthetic' %}<div class="alert alert-danger"><strong>Model ini dilatih pada dataset sintetis (demo).</strong> Angka di bawah hanya menguji bahwa pipeline berjalan, bukan kinerja pada kain asli.</div>{% endif %}
+<p class="text-muted">Data: latih {{ m.counts.train }}, validasi {{ m.counts.val }}, uji {{ m.counts.test }}. Fitur: {{ m.params.preset }} (LBP {{ m.params.lbp_scales }}). K dipilih dari akurasi validasi (K={{ m.best_k }}); data uji tidak dipakai memilih parameter.</p>
+<div class="row g-3 text-center mb-3">{% for l,v in [('Accuracy',m.test.accuracy),('Precision (macro)',m.test.precision_macro),('Recall (macro)',m.test.recall_macro),('F1-Score (macro)',m.test.f1_macro)] %}
+<div class="col-6 col-md-3"><div class="panel"><div class="big">{{ '%.1f'|format(v*100) }}%</div><div class="small text-muted">{{ l }}</div></div></div>{% endfor %}</div>
+<div class="row g-3"><div class="col-lg-6"><div class="panel"><h2 class="h6">Perbandingan nilai K (akurasi validasi)</h2><canvas id="k" height="130"></canvas></div></div>
+<div class="col-lg-6"><div class="panel"><h2 class="h6">Confusion matrix (data uji; baris = aktual, kolom = prediksi)</h2><div class="table-responsive"><table class="table table-sm cm mb-0"><tr><th></th>{% for c in m.test.labels %}<th>{{ c }}</th>{% endfor %}</tr>
+{% for row in m.test.confusion_matrix %}{% set i=loop.index0 %}<tr><th>{{ m.test.labels[i] }}</th>{% for v in row %}<td {% if i==loop.index0 %}class="table-info"{% endif %}>{{ v }}</td>{% endfor %}</tr>{% endfor %}</table></div></div></div>
+<div class="col-12"><div class="panel"><h2 class="h6">Per kelas</h2><table class="table table-sm mb-0"><tr><th>Kelas</th><th>Precision</th><th>Recall</th><th>F1</th></tr>
+{% for c in m.test.per_class %}<tr><td>{{ c.class }}</td><td>{{ '%.3f'|format(c.precision) }}</td><td>{{ '%.3f'|format(c.recall) }}</td><td>{{ '%.3f'|format(c.f1) }}</td></tr>{% endfor %}</table></div></div></div>{% endif %}{% endblock %}
+{% block scripts %}{% if m %}<script>
+new Chart(document.getElementById('k'),{type:'bar',data:{labels:[{% for r in m.k_results %}'K={{ r.k }}'{{ ',' if not loop.last }}{% endfor %}],datasets:[{label:'Akurasi validasi',data:[{% for r in m.k_results %}{{ r.val_accuracy }}{{ ',' if not loop.last }}{% endfor %}],backgroundColor:'#0e7c86'}]},options:{scales:{y:{min:0,max:1}}}});
+</script>{% endif %}{% endblock %}

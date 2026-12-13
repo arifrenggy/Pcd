@@ -1,0 +1,24 @@
+{% extends 'base.html' %}{% block body %}<h1 class="h3 mb-3">Hasil klasifikasi</h1>
+<div class="row g-4"><div class="col-lg-4"><div class="panel"><img class="stepimg" style="image-rendering:auto" src="/{{ r.image }}" alt="Gambar kain yang dianalisis">
+<div class="row g-2 mt-2"><div class="col-6"><img class="stepimg" src="/{{ r.gray }}" alt="Grayscale"><div class="small text-muted">Grayscale</div></div>
+<div class="col-6"><img class="stepimg" src="/{{ r.lbp }}" alt="Citra LBP"><div class="small text-muted">Citra LBP</div></div></div></div></div>
+<div class="col-lg-8">
+{% if r.status=='invalid' %}<div class="alert alert-warning"><strong>Gambar tidak dapat dianalisis.</strong> {{ res.reason }}</div>
+{% elif r.status=='unknown' %}<div class="alert alert-warning"><strong>Gambar tidak dikenali sebagai salah satu dari lima kain.</strong> Jarak ke data latih terdekat ({{ '%.3f'|format(res.nearest) }}) melebihi ambang ({{ '%.3f'|format(res.threshold) }}). Coba foto close-up kain dengan cahaya merata. Pemeriksaan ini berbasis jarak, jadi tidak menjamin semua gambar non-kain tertolak.</div>
+{% else %}
+<div class="panel mb-3"><div class="text-muted">Jenis kain hasil prediksi</div><div class="big">{{ info.name }} <small class="fs-5 text-muted">{{ info.id_name }}</small></div>
+<div class="row mt-2 text-center"><div class="col-4"><div class="h4 mb-0">{{ (res.confidence*100)|round|int }}%</div><div class="small text-muted">Keyakinan (suara {{ res.votes[res.pred] }} dari K={{ res.k }})</div></div>
+<div class="col-4"><div class="h4 mb-0">{{ '%.3f'|format(res.mean_dist_pred) }}</div><div class="small text-muted">Rerata jarak tetangga kelas ini</div></div>
+<div class="col-4"><div class="h4 mb-0">{{ '%.2f'|format(res.similarity) }}</div><div class="small text-muted">Kemiripan = 1/(1+jarak)</div></div></div>
+<p class="small text-muted mt-3 mb-0">Keyakinan = jumlah suara kelas pemenang dibagi K. Ini ukuran kesepakatan tetangga, <strong>bukan</strong> probabilitas atau akurasi yang terkalibrasi.</p></div>
+<div class="panel mb-3"><h2 class="h6">Skor voting lima kelas</h2><canvas id="chart" height="110"></canvas></div>
+<div class="row g-3"><div class="col-md-6"><div class="panel h-100"><h2 class="h6">Karakteristik kain</h2><p>{{ info.texture }}</p><ul>{% for x in info.characteristics %}<li>{{ x }}</li>{% endfor %}</ul>
+<h3 class="h6">Kelebihan</h3><ul>{% for x in info.advantages %}<li>{{ x }}</li>{% endfor %}</ul><h3 class="h6">Keterbatasan</h3><ul class="mb-0">{% for x in info.limitations %}<li>{{ x }}</li>{% endfor %}</ul></div></div>
+<div class="col-md-6"><div class="panel h-100"><h2 class="h6">Rekomendasi kebutuhan</h2>{% for x in info.uses %}<span class="tag">{{ x }}</span>{% endfor %}
+<h2 class="h6 mt-3">Kondisi pemakaian</h2>{% for x in info.conditions %}<span class="tag">{{ x }}</span>{% endfor %}<p class="small text-muted mt-3 mb-0">{{ note }}</p></div></div></div>
+<details class="panel mt-3"><summary>Tetangga terdekat (Euclidean)</summary><table class="table table-sm mt-2 mb-0"><tr><th>#</th><th>Kelas</th><th>Jarak</th></tr>
+{% for n in res.neighbors %}<tr><td>{{ loop.index }}</td><td>{{ n.label }}</td><td>{{ '%.4f'|format(n.distance) }}</td></tr>{% endfor %}</table></details>
+{% endif %}<a class="btn btn-thread mt-3" href="{{ url_for('classify') }}">Klasifikasikan gambar lain</a></div></div>{% endblock %}
+{% block scripts %}{% if r.status=='ok' %}<script>
+new Chart(document.getElementById('chart'),{type:'bar',data:{labels:{{ classes|tojson }},datasets:[{label:'Suara tetangga (dari K={{ res.k }})',data:[{% for c in classes %}{{ res.votes[c] }}{{ ',' if not loop.last }}{% endfor %}],backgroundColor:'#0e7c86'}]},options:{scales:{y:{beginAtZero:true,ticks:{stepSize:1}}}}});
+</script>{% endif %}{% endblock %}

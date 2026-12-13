@@ -1,0 +1,122 @@
+{
+  "data_source": "real",
+  "best_k": 3,
+  "k_results": [
+    {
+      "k": 3,
+      "val_accuracy": 0.5734767025089605
+    },
+    {
+      "k": 5,
+      "val_accuracy": 0.5519713261648745
+    },
+    {
+      "k": 7,
+      "val_accuracy": 0.5161290322580645
+    },
+    {
+      "k": 9,
+      "val_accuracy": 0.5232974910394266
+    },
+    {
+      "k": 11,
+      "val_accuracy": 0.5304659498207885
+    }
+  ],
+  "counts": {
+    "train": 3122,
+    "val": 279,
+    "test": 277
+  },
+  "params": {
+    "preset": "multi_sqrt",
+    "lbp_scales": "[(8, 1), (16, 2)]",
+    "grid": 2,
+    "sqrt": true,
+    "clahe": false,
+    "img_size": 200,
+    "metric": "euclidean"
+  },
+  "test": {
+    "accuracy": 0.5415162454873647,
+    "precision_macro": 0.5646180235729964,
+    "recall_macro": 0.5351907434986826,
+    "f1_macro": 0.536699035219978,
+    "per_class": [
+      {
+        "class": "wool",
+        "precision": 0.5897435897435898,
+        "recall": 0.39655172413793105,
+        "f1": 0.4742268041237113
+      },
+      {
+        "class": "silk",
+        "precision": 0.6666666666666666,
+        "recall": 0.46511627906976744,
+        "f1": 0.547945205479452
+      },
+      {
+        "class": "denim",
+        "precision": 0.56,
+        "recall": 0.7,
+        "f1": 0.6222222222222222
+      },
+      {
+        "class": "cotton",
+        "precision": 0.45348837209302323,
+        "recall": 0.65,
+        "f1": 0.5342465753424658
+      },
+      {
+        "class": "polyester",
+        "precision": 0.5531914893617021,
+        "recall": 0.4642857142857143,
+        "f1": 0.5048543689320388
+      }
+    ],
+    "confusion_matrix": [
+      [
+        23,
+        2,
+        17,
+        13,
+        3
+      ],
+      [
+        2,
+        20,
+        6,
+        11,
+        4
+      ],
+      [
+        8,
+        2,
+        42,
+        4,
+        4
+      ],
+      [
+        4,
+        3,
+        4,
+        39,
+        10
+      ],
+      [
+        2,
+        3,
+        6,
+        19,
+        26
+      ]
+    ],
+    "labels": [
+      "wool",
+      "silk",
+      "denim",
+      "cotton",
+      "polyester"
+    ]
+  }
+}

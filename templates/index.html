@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% block body %}
+</main><section class="hero"><div class="container"><h1 class="display-5 fw-bold">Kenali jenis kain dari fotonya</h1>
+<p class="fs-5">Sistem membaca pola tekstur kain dengan Local Binary Pattern (LBP), lalu menentukan jenisnya dengan K-Nearest Neighbor (KNN).</p>
+<a class="btn btn-thread btn-lg" href="{{ url_for('classify') }}">Mulai klasifikasi</a>
+<span class="ms-3 text-white-50">{{ fabrics|length }} kelas kain</span></div></section>
+<main class="container py-4">
+{% if not trained %}<div class="alert alert-warning">Model belum dilatih. Jalankan <code>python train.py</code> (lihat README).</div>{% endif %}
+<h2 class="h4 mb-3">Alur sistem</h2><div class="pipeline mb-4"><span>Gambar kain</span>→<span>Resize + grayscale</span>→<span>LBP + histogram</span>→<span>KNN (jarak Euclidean, voting)</span>→<span>Jenis kain</span>→<span>Rekomendasi penggunaan</span></div>
+<h2 class="h4 mb-3">Lima jenis kain</h2><div class="row g-3">
+{% for k,f in fabrics.items() %}<div class="col-md-6 col-lg-4"><div class="fabric-tile"><h3 class="h5">{{ f.name }} <small class="text-muted">{{ f.id_name }}</small></h3><p class="mb-0">{{ f.texture }}</p></div></div>{% endfor %}</div>{% endblock %}

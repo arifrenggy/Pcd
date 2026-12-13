@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block body %}<h1 class="h3 mb-3">Informasi jenis kain</h1><div class="row g-3">
+{% for k,f in fabrics.items() %}<div class="col-lg-6"><div class="panel h-100"><h2 class="h5">{{ f.name }} <small class="text-muted">{{ f.id_name }}</small></h2><p>{{ f.texture }}</p>
+<ul>{% for x in f.characteristics %}<li>{{ x }}</li>{% endfor %}</ul>
+<div class="small text-muted">Rekomendasi</div>{% for x in f.uses %}<span class="tag">{{ x }}</span>{% endfor %}
+<div class="small text-muted mt-2">Kondisi pemakaian</div>{% for x in f.conditions %}<span class="tag">{{ x }}</span>{% endfor %}</div></div>{% endfor %}</div>{% endblock %}

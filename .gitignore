@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.env
+
+# Dataset & model terlatih (ukuran besar, disimpan terpisah di Google Drive)
+dataset/
+dataset_split/
+raw_dataset/*
+!raw_dataset/.gitkeep
+model/*.joblib
+model/*.pkl
+
+# Runtime aplikasi
+instance/*
+!instance/.gitkeep
+static/uploads/*
+!static/uploads/.gitkeep
+reports/img/
+
+# Sistem / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
